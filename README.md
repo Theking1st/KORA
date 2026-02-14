@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # Kora - Application VTC pour l'Afrique
 
 Application de transport VTC (type Uber/Yango) adaptée pour le marché africain, développée avec Next.js 14, TypeScript et Google Maps API.
@@ -108,3 +109,7 @@ Les chauffeurs et prix sont simulés. Remplacez-les par vos appels API réels.
 ---
 
 **Développé pour le hackathon Kora 🌍**
+=======
+# KORA
+KORA est une plateforme mobile-first conçue pour moderniser le transport urbain informel en Afrique en apportant transparence, sécurité et confiance aux trajets en taxi et moto.
+>>>>>>> 4f9c04e6ab8d769a9d802779636bea99a91d958f
