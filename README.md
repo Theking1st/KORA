@@ -1,36 +1,110 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Kora - Application VTC pour l'Afrique
 
-## Getting Started
+Application de transport VTC (type Uber/Yango) adaptée pour le marché africain, développée avec Next.js 14, TypeScript et Google Maps API.
 
-First, run the development server:
+## 🚀 Fonctionnalités
+
+- **Carte Interactive**: Affichage de la position utilisateur et des chauffeurs disponibles
+- **Recherche avec Autocomplete**: Google Places Autocomplete pour les destinations
+- **Estimation de Prix**: Calcul automatique du trajet avec options de covoiturage
+- **Simulation Complete**: Flux complet de commande de course
+- **Design Mobile-First**: Interface responsive optimisée pour mobile
+- **Géolocalisation**: Détection automatique de la position utilisateur
+
+## 🛠️ Stack Technique
+
+- **Framework**: Next.js 14 (App Router)
+- **Langage**: TypeScript
+- **Styling**: Tailwind CSS
+- **Maps**: Google Maps API (@react-google-maps/api)
+- **Icônes**: Lucide React
+
+## 📦 Installation
+
+1. **Installer les dépendances**:
+```bash
+npm install @react-google-maps/api lucide-react
+```
+
+2. **Configurer Google Maps API**:
+   - Créez un compte Google Cloud Platform
+   - Activez les APIs : Maps JavaScript API, Places API
+   - Générez votre clé API
+
+3. **Configurer la clé API**:
+   - Ouvrez le fichier `components/Map.tsx`
+   - Remplacez `VOTRE_CLÉ_API_GOOGLE_MAPS_ICI` par votre clé API
+
+```typescript
+const GOOGLE_MAPS_API_KEY = 'VOTRE_CLÉ_API_GOOGLE_MAPS_ICI';
+```
+
+## 🚀 Démarrage
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Ouvrez [http://localhost:3000](http://localhost:3000) dans votre navigateur.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## 📱 Utilisation
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+1. **Recherche**: Entrez votre destination dans la barre de recherche
+2. **Options**: Choisissez le covoiturage (-30%) ou programmez votre course
+3. **Commande**: Cliquez sur "Commander" pour lancer la recherche
+4. **Suivi**: Suivez l'arrivée de votre chauffeur en temps réel
+5. **Paiement**: Notez votre course et finalisez le paiement
 
-## Learn More
+## 🏗️ Structure du Projet
 
-To learn more about Next.js, take a look at the following resources:
+```
+├── app/
+│   └── page.tsx              # Page principale avec logique d'état
+├── components/
+│   ├── Map.tsx               # Composant Google Maps
+│   └── RideInterface.tsx     # Interface utilisateur (Bottom Sheet)
+├── types.ts                  # Types TypeScript
+└── README.md
+```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## 🔄 Flux de Course
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+L'application simule le flux complet :
 
-## Deploy on Vercel
+1. **Recherche** → Sélection destination
+2. **Estimation** → Affichage prix et options
+3. **Recherche Chauffeur** → 3 secondes de simulation
+4. **En Cours** → Affichage infos chauffeur (10 secondes)
+5. **Terminée** → Notation et paiement
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## 🎨 Design
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- **Mobile-First**: Optimisé pour les écrans mobiles
+- **Bottom Sheet**: Interface superposée type Uber
+- **Colors**: Palette moderne avec contraste élevé
+- **Animations**: Transitions fluides et états de chargement
+
+## 🔧 Personnalisation
+
+### Coordonnées par défaut
+Modifiez les coordonnées dans `app/page.tsx`:
+```typescript
+const mockUserPosition: Position = {
+  lat: 6.1319,  // Ex: Abidjan
+  lng: -1.2129,
+  adresse: 'Plateau, Abidjan, Côte d\'Ivoire',
+};
+```
+
+### Données mockées
+Les chauffeurs et prix sont simulés. Remplacez-les par vos appels API réels.
+
+## 🚨 Déploiement
+
+1. Configurez les variables d'environnement pour la clé API
+2. Build avec `npm run build`
+3. Déployez sur Vercel, Netlify ou votre plateforme préférée
+
+---
+
+**Développé pour le hackathon Kora 🌍**
